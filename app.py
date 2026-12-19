@@ -137,7 +137,7 @@ with tabs[0]:
     st.header("Upload Files")
     
     if st.session_state.upload_success:
-        st.success("✅ Files successfully uploaded and cache cleared!")
+        st.success(" Files successfully uploaded!")
         st.session_state.upload_success = False # Reset flag for next time
     
     category = st.selectbox("Assign Category:", CATEGORIES)
@@ -158,15 +158,15 @@ with tabs[0]:
                     
                     if file_ext in ['mp4', 'mov', 'webm', 'ogg']:
                         if size_mb > 100.0:
-                            st.error(f"❌ '{file.name}' is {size_mb:.1f}MB. Cloudinary Video limit is 100MB.")
+                            st.error(f"'{file.name}' is {size_mb:.1f}MB. Cloudinary Video limit is 100MB.")
                             continue
                     elif file_ext in ['png', 'jpg', 'jpeg', 'gif', 'webp', 'bmp']:
                         if size_mb > 10.0:
-                            st.error(f"❌ '{file.name}' is {size_mb:.1f}MB. Cloudinary Image limit is 10MB.")
+                            st.error(f"'{file.name}' is {size_mb:.1f}MB. Cloudinary Image limit is 10MB.")
                             continue
                     else: # PDF, txt, raw documents
                         if size_mb > 10.0:
-                            st.error(f"❌ '{file.name}' is {size_mb:.1f}MB. Cloudinary Raw File limit is 10MB.")
+                            st.error(f"'{file.name}' is {size_mb:.1f}MB. Cloudinary Raw File limit is 10MB.")
                             continue
                     
                     try:
